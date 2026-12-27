@@ -101,3 +101,4 @@ scripts/        Skrip utilitas database & audit (read-only/operasional)
 - `docs/business-rules.md` — aturan bisnis terkonfirmasi
 - `docs/implementation-plan.md` — rencana & progres implementasi
 - `docs/implementation-decisions.md` — keputusan teknis dan pertanyaan terbuka
+- `docs/laporan-perencanaan-kasrt.md` / `.docx` — laporan perencanaan semi-akademik (dibuat ulang dengan `node scripts/generate-report-docx.mjs`)

@@ -285,3 +285,9 @@ Q1–Q6 dan Q10–Q11 sudah resolved (Q1 digantikan B28; Q4 dan Q6 diputuskan Ta
 3. Tambahkan/sesuaikan aturan di `docs/business-rules.md`.
 4. Perbarui checklist dan peta pemblokiran di `docs/implementation-plan.md`.
 5. Jangan menghapus riwayat keputusan lama; catat pembatalan/perubahan sebagai entri baru.
+
+---
+
+## G. Catatan Operasional Data Production
+
+- **2026-12-21 - Reset data operasional pasca-deploy (disetujui pengguna):** data production yang salah dikosongkan lewat `scripts/reset-data.mjs --apply` (satu transaksi, `TRUNCATE ... RESTART IDENTITY`) pada `neondb/public`. Tabel dikosongkan: `households`, `collection_types`, `collection_periods`, `collection_assignments`, `household_obligations`, `collection_payment_batches`, `collection_payments`, `collection_submissions`, `collection_settlements`, `cash_transactions`, `transaction_attachments`, `audit_logs`. Dipertahankan: `users` (4), `roles` (4), `user_roles` (4), `application_settings` (1). Backup SQL data terhapus disimpan lokal di `backup/kasrt-data-2026-12-21T06-28-52-715Z.sql` (di-ignore git). Script mendukung mode pratinjau tanpa `--apply`.
