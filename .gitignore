@@ -42,18 +42,5 @@ yarn-error.log*
 next-env.d.ts
 .neon
 
-# AI agent / skill files (lokal saja)
-/.agents/
-/.opencode/
-/skills-lock.json
-/AGENTS.md
-
 # backup database lokal
 /backup/
-
-.vercel
-.env*
-
-# artefak tool desain (lokal saja)
-/.codex/
-/.impeccable/

@@ -12,9 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Installed skill scripts/references are not application code.
-    ".agents/**",
-    ".opencode/**",
+    ".*/**",
   ]),
 ]);
 

@@ -2,15 +2,15 @@
 
 **Status:** Dokumen turunan  
 **Sumber utama:** `perencanaan-kasrt.md`  
-**Aturan pembimbing:** `AGENTS.md`  
+**Acuan tambahan:** kesepakatan proyek  
 **Terakhir diperbarui:** 2026-12-20
 
-Dokumen ini hanya memuat aturan yang **sudah ditetapkan** di spesifikasi produk dan/atau `AGENTS.md`.  
+Dokumen ini hanya memuat aturan yang **sudah ditetapkan** di spesifikasi produk dan/atau kesepakatan proyek.  
 Aturan yang belum diputuskan **tidak** ditulis sebagai keputusan di sini, melainkan dicatat di `implementation-decisions.md`.
 
 Penanda yang dipakai:
 
-- **Ditetapkan** — berasal langsung dari spesifikasi atau `AGENTS.md`.
+- **Ditetapkan** — berasal langsung dari spesifikasi atau kesepakatan proyek.
 - **Menunggu keputusan** — disebut tetapi belum final; rincian ada di `implementation-decisions.md`.
 
 ---
@@ -29,12 +29,12 @@ Penanda yang dipakai:
 
 ## 1. Hierarki sumber
 
-1. `AGENTS.md` — instruksi kerja, stack, batasan keamanan, dan aturan turunan yang sudah disepakati.
+1. Kesepakatan proyek — instruksi kerja, stack, batasan keamanan, dan aturan turunan yang sudah disepakati.
 2. `perencanaan-kasrt.md` — spesifikasi produk dan sumber kebenaran fitur.
 3. `docs/business-rules.md` — ringkasan aturan yang sudah dikonfirmasi (dokumen ini).
 4. `docs/implementation-decisions.md` — keputusan baru dan pertanyaan terbuka.
 
-Jika spesifikasi dan `AGENTS.md` berbeda, **keduanya tidak boleh digabung diam-diam**. Selisih dicatat di `implementation-decisions.md` dan ditanyakan sebelum implementasi.
+Jika spesifikasi dan kesepakatan proyek berbeda, **keduanya tidak boleh digabung diam-diam**. Selisih dicatat di `implementation-decisions.md` dan ditanyakan sebelum implementasi.
 
 ---
 
@@ -53,7 +53,7 @@ Jika spesifikasi dan `AGENTS.md` berbeda, **keduanya tidak boleh digabung diam-d
 9. Buku kas dan jejak audit.
 10. Dashboard publik dan laporan keuangan.
 
-> Catatan penyelarasan: spesifikasi §2 mencantumkan 8 poin, `AGENTS.md` §2 menjabarkannya menjadi 10 poin dengan memisahkan manajemen unit rumah, **Simpan Semua**, serta buku kas dan audit. Ini adalah perincian, bukan perubahan ruang lingkup.
+> Catatan penyelarasan: spesifikasi §2 mencantumkan 8 poin, rincian proyek menjabarkannya menjadi 10 poin dengan memisahkan manajemen unit rumah, **Simpan Semua**, serta buku kas dan audit. Ini adalah perincian, bukan perubahan ruang lingkup.
 
 ### 2.2 Di luar cakupan — Ditetapkan
 

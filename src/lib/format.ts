@@ -7,7 +7,7 @@ const rupiahFormatter = new Intl.NumberFormat(APP_LOCALE, {
 });
 
 /**
- * Format nominal Rupiah. Nominal wajib bilangan bulat (AGENTS.md §3).
+ * Format nominal Rupiah. Nominal wajib bilangan bulat (integer IDR).
  */
 export function formatRupiah(amount: number): string {
   if (!Number.isSafeInteger(amount)) {

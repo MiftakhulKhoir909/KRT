@@ -5,7 +5,7 @@
 
 Dokumen ini mencatat:
 
-1. **Keputusan teknis** yang sudah diambil berdasarkan `AGENTS.md` dan spesifikasi.
+1. **Keputusan teknis** yang sudah diambil berdasarkan spesifikasi dan kesepakatan proyek.
 2. **Keputusan bisnis** yang sudah disepakati di `perencanaan-kasrt.md`.
 3. **Pertanyaan bisnis yang belum diputuskan** — belum ada jawaban, bukan rekomendasi.
 4. **Konflik atau selisih antardokumen** yang perlu diklarifikasi.
@@ -18,10 +18,10 @@ Aturan penting: **jangan mengisi jawaban pada bagian pertanyaan terbuka tanpa ko
 
 | ID | Keputusan | Sumber | Catatan |
 |---|---|---|---|
-| T1 | Package manager: **npm** | `AGENTS.md` §3 | Repositori belum memiliki package manager, sehingga `AGENTS.md` mewajibkan memilih satu. npm dipakai pada Tahap 0 dan `package-lock.json` telah dibuat. |
+| T1 | Package manager: **npm** | kesepakatan proyek | Repositori belum memiliki package manager, sehingga proyek memerlukan satu package manager. npm dipakai pada Tahap 0 dan `package-lock.json` telah dibuat. |
 | T2 | Provider autentikasi Auth.js v4: Credentials Provider untuk email/kata sandi | Instruksi pengguna Tahap 1 | **Resolved.** NextAuth v4.24.15 kompatibel dengan Next 16/React 19 pada proyek ini; session JWT, password bcryptjs. |
 | T8 | Secret sesi Auth.js disimpan sebagai `AUTH_SECRET` di environment lokal | Kebutuhan keamanan Tahap 1 | `.env.local` menghasilkan secret acak saat setup lokal; `.env.local` tetap di-gitignore dan tidak dicetak. |
-| T9 | Nama role `PETUGAS_PUNGUTAN` dipakai untuk kode database/API | Instruksi pengguna Tahap 1 | AGENTS/spec lama menggunakan `PETUGAS`; ini dicatat sebagai selisih penamaan dan tidak mengubah aturan hak baseline. |
+| T9 | Nama role `PETUGAS_PUNGUTAN` dipakai untuk kode database/API | Instruksi pengguna Tahap 1 | spesifikasi lama menggunakan `PETUGAS`; ini dicatat sebagai selisih penamaan dan tidak mengubah aturan hak baseline. |
 | T10 | Next.js 16 Proxy melindungi `/dashboard` di HTTP boundary sebelum render | Hasil implementasi Tahap 1 | Layout juga memeriksa sesi dan role di server. Proteksi bukan hanya frontend. |
 | T11 | Periode memakai status teknis `draft → active → closed`; hanya transisi berurutan yang disediakan; semantik pembayaran dan penutupan dikonfirmasi pada Q11/B24. | Implementasi Tahap 2 + konfirmasi pengguna Tahap 3 | Hanya periode `active` yang menerima pembayaran; periode `closed` terkunci. Penutupan mensyaratkan tidak ada pengajuan `submitted`/`rejected` dan tidak ada pembayaran sah tanpa pengajuan `approved`/`settled`. |
 | T3 | Jadwal dan retensi backup | **Belum diputuskan** | Spesifikasi §15 meminta backup rutin dan uji pemulihan, tanpa frekuensi/retensi. |
@@ -29,12 +29,12 @@ Aturan penting: **jangan mengisi jawaban pada bagian pertanyaan terbuka tanpa ko
 | T12 | Tata kelola file bukti: Neon Object Storage, bucket privat `kasrt-bukti`, diunggah/dialirkan lewat server | Instruksi pengguna Tahap 4 | `@aws-sdk/client-s3` dipakai di server saja; `OBJECT_STORAGE_BUCKET` dan kredensial disimpan di environment, tidak pernah dikirim ke klien. Bukti hanya dilayani lewat `/api/bukti/[attachmentId]` setelah pemeriksaan izin atau status publik. |
 | T13 | Excel memakai **ExcelJS 4.4.0** (satu-satunya library Excel); unggah impor lewat route handler multipart `/api/manajemen-data/*` | Instruksi pengguna Manajemen Data | Menghindari batas body server action; berkas hanya diproses di memori permintaan tanpa penyimpanan permanen. Token konfirmasi pratinjau ditandatangani HMAC dengan `AUTH_SECRET`/`NEXTAUTH_SECRET`. |
 | T5 | shadcn/ui: preset Nova, basis Radix, CSS variables, warna utama hijau | Instruksi pengguna untuk Tahap 0 | Pilihan teknis antarmuka. Tidak menyentuh aturan bisnis; komponen yang dipasang: button, card, badge, separator, sheet. |
-| T6 | Driver database: `pg` (node-postgres) + `drizzle-orm/node-postgres` dengan `attachDatabasePool` dari `@vercel/functions` | Neon agent skills + docs resmi Neon (`choose-connection`, `vercel-connection-methods`, `drizzle`) + `AGENTS.md` §3 (Vercel) | Sesuai rekomendasi untuk Next.js di Vercel Fluid dan mendukung transaksi Interaktif yang diperlukan agregasi/atomisitas. Aplikasi memakai `DATABASE_URL` (pooled); migrasi Drizzle Kit memakai `DATABASE_URL_UNPOOLED` (langsung). |
+| T6 | Driver database: `pg` (node-postgres) + `drizzle-orm/node-postgres` dengan `attachDatabasePool` dari `@vercel/functions` | Dokumentasi resmi Neon (`choose-connection`, `vercel-connection-methods`, `drizzle`) + kesepakatan stack (Vercel) | Sesuai rekomendasi untuk Next.js di Vercel Fluid dan mendukung transaksi Interaktif yang diperlukan agregasi/atomisitas. Aplikasi memakai `DATABASE_URL` (pooled); migrasi Drizzle Kit memakai `DATABASE_URL_UNPOOLED` (langsung). |
 | T7 | Target Neon: org `org-mute-mode-47022657`, project `Keuangan` (`dry-sun-63815332`), branch `production`, hanya layanan Postgres | Instruksi pengguna | `neon.ts` memakai starter policy (auth dimatikan, tanpa service tambahan). Tidak ada tabel bisnis yang dibuat. |
 | T14 | Redesign UI "Compact Modern Finance Dashboard": permukaan netral dengan satu warna primer biru/indigo, radius kompak, sidebar ramping dapat diciutkan + drawer mobile, tabel/form padat, serta perbaikan beranda publik, redirect login per peran, bug tambah rumah, dan isu prerender | Instruksi pengguna redesign & bugfix (2026-12-20) | Menggantikan pilihan warna hijau pada T5. Tidak mengubah aturan bisnis, skema, atau data. Rincian di `docs/implementation-plan.md` §10. |
-| T15 | Matriks pemungutan tetap berupa tabel horizontal pada semua ukuran layar; kolom rumah sticky, periode memakai singkatan bulan, aksi pengajuan berada di footer sejajar tiap periode, dan aksi simpan compact menunjukkan jumlah perubahan belum tersimpan | Persetujuan desain pengguna `/unslop halaman pemungutan` (2026-12-20) | Menggunakan aksi `saveCollectionMatrix` dan `submitCollectionResult` serta validasi server yang sudah ada. Label khusus `Dikecualikan`, `Terkunci`, dan `Tidak Terdaftar` tetap ditampilkan. Tidak mengubah business rules, RBAC, atau skema. |
+| T15 | Matriks pemungutan tetap berupa tabel horizontal pada semua ukuran layar; kolom rumah sticky, periode memakai singkatan bulan, aksi pengajuan berada di footer sejajar tiap periode, dan aksi simpan compact menunjukkan jumlah perubahan belum tersimpan | Persetujuan desain pengguna (2026-12-20) | Menggunakan aksi `saveCollectionMatrix` dan `submitCollectionResult` serta validasi server yang sudah ada. Label khusus `Dikecualikan`, `Terkunci`, dan `Tidak Terdaftar` tetap ditampilkan. Tidak mengubah business rules, RBAC, atau skema. |
 | T16 | Homepage `/` menjadi satu-satunya tampilan publik transparansi; `/transparansi` memakai redirect permanen ke `/` | Instruksi pengguna redesign homepage (2026-12-20) | Query allowlist publik tidak diubah; navigasi publik tidak lagi menautkan ke rute lama. Tidak mengubah skema, izin data publik, atau kebijakan publikasi transaksi. |
-| T17 | Homepage transparansi mempertahankan layout ringan; saldo memakai permukaan netral, total agregat diberi label kumulatif, grafik tetap diberi tahun, dan jumlah transaksi hasil query terbatas tidak ditampilkan sebagai total | Persetujuan polish Unslop homepage (2026-12-20) | Perubahan presentasi/copy saja. Tidak mengubah query, agregasi, batas transaksi, atau keamanan data publik. |
+| T17 | Homepage transparansi mempertahankan layout ringan; saldo memakai permukaan netral, total agregat diberi label kumulatif, grafik tetap diberi tahun, dan jumlah transaksi hasil query terbatas tidak ditampilkan sebagai total | Persetujuan polish homepage (2026-12-20) | Perubahan presentasi/copy saja. Tidak mengubah query, agregasi, batas transaksi, atau keamanan data publik. |
 | T18 | Halaman **Pengaturan** menjadi pusat Profil & Keamanan akun dengan pintasan menu lama tetap di bagian bawah; pengguna dapat mengubah nama, email (wajib konfirmasi kata sandi saat ini), dan kata sandi sendiri (verifikasi kata sandi lama). Sesi membaca nama/email terbaru dari database. | Instruksi pengguna (2026-12-21) | Aksi memakai ID dari sesi, bukan form; tidak dapat mengubah peran/status akun; tanpa migrasi dan tanpa invalidasi sesi lintas perangkat. Audit `user.profile_updated` dan `user.password_changed` tanpa data rahasia. |
 | T19 | Kepadatan UI: kontrol form desktop dipadatkan (`sm:h-9`), kartu iuran bulanan mobile memakai grid 2×2 lebih ringkas, dan spasi form/detail iuran dirapatkan. | Instruksi pengguna (2026-12-21) | Hanya presentasi/layout; perilaku form, validasi server, RBAC, dan alur iuran tidak berubah; target sentuh mobile tetap 44px. |
 
@@ -46,24 +46,24 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 
 | ID | Keputusan | Sumber |
 |---|---|---|
-| B1 | Satu RT; unit pencatatan adalah rumah/keluarga, bukan individu. | Spec §1, §4; AGENTS §2 |
-| B2 | Data minimum rumah: ID otomatis, nomor/kode, nama KK opsional, status aktif/nonaktif, catatan singkat opsional. Tanpa NIK, tanggal lahir, telepon, alamat detail. | Spec §4; AGENTS §2 |
-| B3 | Rumah dengan riwayat pembayaran dinonaktifkan, tidak dihapus permanen. | Spec §4; AGENTS §8 |
-| B4 | Urutan alur: pilih jenis pungutan → pilih periode → tampilkan rumah → catat pembayaran → Simpan Semua → ajukan. Tidak boleh dibalik. | Spec §6; AGENTS §6 |
-| B5 | Satu kewajiban per rumah per periode; satu kewajiban memiliki banyak pembayaran; angsuran adalah record terpisah. | Spec §7, §13; AGENTS §6 |
-| B6 | Total dibayar, sisa, dan status pembayaran diturunkan dari catatan pembayaran sah, bukan diedit manual. Status: belum bayar / cicil / lunas. | Spec §7; AGENTS §6 |
-| B7 | Simpan Semua: validasi per baris, atomik, idempoten terhadap pengiriman ganda, error per baris, tangani edit basi/konkuren, total dari klien bukan sumber kebenaran. | Spec §6; AGENTS §6 |
-| B8 | Riwayat pembayaran tidak dihapus; koreksi tercatat dan diaudit. | Spec §7; AGENTS §6, §8 |
-| B9 | Transisi: `draft` → `submitted` → `approved`/`rejected` → `settled`. Data submitted dikunci dari edit petugas. Penolakan wajib memiliki alasan. Data approved tidak diubah senyap. | Spec §8; AGENTS §7 |
-| B10 | Transaksi kas dibuat hanya saat settlement yang berwenang, bukan saat submission; settlement idempoten. | AGENTS §7; spec §10, §13 |
-| B11 | Bruto, biaya/potongan, dan nilai bersih ditampilkan eksplisit; biaya yang sama dilarang dicatat dua kali sebagai potongan dan pengeluaran. | Spec §9; AGENTS §7 |
+| B1 | Satu RT; unit pencatatan adalah rumah/keluarga, bukan individu. | Spec §1, §4 |
+| B2 | Data minimum rumah: ID otomatis, nomor/kode, nama KK opsional, status aktif/nonaktif, catatan singkat opsional. Tanpa NIK, tanggal lahir, telepon, alamat detail. | Spec §4 |
+| B3 | Rumah dengan riwayat pembayaran dinonaktifkan, tidak dihapus permanen. | Spec §4 |
+| B4 | Urutan alur: pilih jenis pungutan → pilih periode → tampilkan rumah → catat pembayaran → Simpan Semua → ajukan. Tidak boleh dibalik. | Spec §6 |
+| B5 | Satu kewajiban per rumah per periode; satu kewajiban memiliki banyak pembayaran; angsuran adalah record terpisah. | Spec §7, §13 |
+| B6 | Total dibayar, sisa, dan status pembayaran diturunkan dari catatan pembayaran sah, bukan diedit manual. Status: belum bayar / cicil / lunas. | Spec §7 |
+| B7 | Simpan Semua: validasi per baris, atomik, idempoten terhadap pengiriman ganda, error per baris, tangani edit basi/konkuren, total dari klien bukan sumber kebenaran. | Spec §6 |
+| B8 | Riwayat pembayaran tidak dihapus; koreksi tercatat dan diaudit. | Spec §7 |
+| B9 | Transisi: `draft` → `submitted` → `approved`/`rejected` → `settled`. Data submitted dikunci dari edit petugas. Penolakan wajib memiliki alasan. Data approved tidak diubah senyap. | Spec §8 |
+| B10 | Transaksi kas dibuat hanya saat settlement yang berwenang, bukan saat submission; settlement idempoten. | Spec §10, §13 |
+| B11 | Bruto, biaya/potongan, dan nilai bersih ditampilkan eksplisit; biaya yang sama dilarang dicatat dua kali sebagai potongan dan pengeluaran. | Spec §9 |
 | B12 | Upah petugas memiliki alokasi tersendiri dan tidak otomatis dipotong dari hasil pungutan. | Spec §9 "Keputusan awal" |
-| B13 | Saldo = pemasukan sah − pengeluaran sah; dilarang edit saldo manual; nominal Rupiah integer. | Spec §10; AGENTS §3, §8 |
-| B14 | Transaksi keuangan tidak dihapus permanen; void disertai alasan, pelaku, waktu, dan audit. | Spec §10; AGENTS §8 |
-| B15 | Publik hanya melihat data yang ditetapkan untuk publik; dilarang menampilkan tunggakan per rumah, nama KK, data pribadi, catatan internal, dan audit privat. Endpoint publik memakai allowlist bentuk data. | Spec §11; AGENTS §8 |
-| B16 | Otorisasi di server, deny by default, cek cakupan resource, larangan eskalasi hak dan self-role-change. | Spec §15; AGENTS §5 |
-| B17 | Semua teks antarmuka berbahasa Indonesia; status tidak hanya memakai warna. | AGENTS §11 |
-| B18 | Dilarang overpayment sampai aturan overpayment ditetapkan dan disetujui eksplisit. | AGENTS §6 (default pengaman, bukan aturan bisnis baru yang mengarang) |
+| B13 | Saldo = pemasukan sah − pengeluaran sah; dilarang edit saldo manual; nominal Rupiah integer. | Spec §10 |
+| B14 | Transaksi keuangan tidak dihapus permanen; void disertai alasan, pelaku, waktu, dan audit. | Spec §10 |
+| B15 | Publik hanya melihat data yang ditetapkan untuk publik; dilarang menampilkan tunggakan per rumah, nama KK, data pribadi, catatan internal, dan audit privat. Endpoint publik memakai allowlist bentuk data. | Spec §11 |
+| B16 | Otorisasi di server, deny by default, cek cakupan resource, larangan eskalasi hak dan self-role-change. | Spec §15 |
+| B17 | Semua teks antarmuka berbahasa Indonesia; status tidak hanya memakai warna. | Kesepakatan proyek |
+| B18 | Dilarang overpayment sampai aturan overpayment ditetapkan dan disetujui eksplisit. | Kesepakatan proyek (default pengaman, bukan aturan bisnis baru yang mengarang) |
 | B19 | Satu periode dapat memiliki lebih dari satu petugas aktif; penugasan dan pencabutan tercatat/tertelusur. **Digantikan B28 pada Tahap 4.** | Konfirmasi pengguna Tahap 2 (Q1) |
 | B20 | Nominal tagihan boleh berbeda per rumah; nominal periode hanya nilai awal dan kewajiban dibuat eksplisit per rumah. | Konfirmasi pengguna Tahap 2 (Q2) |
 | B21 | Rumah sasaran dipilih eksplisit; rumah dikecualikan dicatat dengan alasan wajib dan nominal Rp0. | Konfirmasi pengguna Tahap 2 (Q3) |
@@ -119,7 +119,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q1 — Jumlah petugas per periode pungutan
 
 - **Pertanyaan:** apakah satu periode hanya boleh memiliki satu petugas, atau dapat dikerjakan beberapa petugas?
-- **Sumber:** Spec §17.1; AGENTS §14.1.
+- **Sumber:** Spec §17.1
 - **Opsi di spesifikasi:** satu petugas, atau beberapa petugas. Tidak ada opsi yang dipilih.
 - **Dampak:** deskripsi penugasan, cakupan data yang boleh dilihat petugas, dan granularity pengajuan (lihat Q10).
 - **Keputusan awal:** satu periode dapat memiliki beberapa petugas.
@@ -130,7 +130,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q2 — Nominal tagihan
 
 - **Pertanyaan:** apakah nominal sama untuk semua rumah, atau boleh berbeda per rumah?
-- **Sumber:** Spec §17.2; AGENTS §14.2. Spec §5 juga menyebut "nominal standar (jika berlaku)".
+- **Sumber:** Spec §17.2 Spec §5 juga menyebut "nominal standar (jika berlaku)".
 - **Opsi di spesifikasi:** seragam, atau berbeda per rumah.
 - **Dampak:** sumber nilai `household_obligations`, validasi, dan tampilan tabel pemungutan.
 - **Keputusan:** nominal boleh berbeda per rumah bila diperlukan. Nominal periode menjadi nilai awal; setiap kewajiban rumah tetap dibuat eksplisit.
@@ -141,7 +141,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q3 — Rumah yang tidak ditagih
 
 - **Pertanyaan:** bagaimana menangani rumah kosong, rumah nonaktif, atau rumah yang mendapat pengecualian pada suatu periode?
-- **Sumber:** Spec §17.3; AGENTS §14.3. Spec §6 langkah 5 menyebut "seluruh rumah aktif yang termasuk dalam periode itu".
+- **Sumber:** Spec §17.3 Spec §6 langkah 5 menyebut "seluruh rumah aktif yang termasuk dalam periode itu".
 - **Opsi di spesifikasi:** belum dirinci.
 - **Dampak:** query daftar rumah sasaran, keberadaan kewajiban, dan perhitungan ringkasan.
 - **Keputusan:** rumah aktif dipilih satu per satu untuk periode; rumah nonaktif tidak dapat dipilih untuk kewajiban baru. Rumah yang dikecualikan dicatat eksplisit dengan alasan wajib dan nilai kewajiban Rp0, bukan sebagai tagihan.
@@ -152,7 +152,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q4 — Perlakuan akuntansi biaya operasional
 
 - **Pertanyaan:** apakah biaya operasional dipotong langsung dari hasil pungutan sebelum setoran, atau dicatat sebagai pengeluaran setelah uang masuk kas RT?
-- **Sumber:** Spec §9, §17.4; AGENTS §7, §14.4.
+- **Sumber:** Spec §9, §17.4
 - **Opsi di spesifikasi:** potongan sebelum setoran, atau pengeluaran terpisah setelah kas masuk.
 - **Dampak:** perhitungan nilai bersih, jumlah transaksi kas, dan pelaporan. Pengaman sudah pasti: biaya yang sama tidak boleh dicatat dua kali.
 - **Keputusan:** pemasukan pungutan bruto dicatat ke kas saat penyelesaian; biaya operasional dicatat sebagai transaksi pengeluaran terpisah, tidak dipotong dalam penyelesaian (B29).
@@ -162,10 +162,10 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q5 — Peran persetujuan dan persetujuan ganda
 
 - **Pertanyaan:** apakah Ketua RT dan Bendahara sama-sama boleh menyetujui, atau diperlukan peran khusus / persetujuan ganda?
-- **Sumber:** Spec §3, §17.5; AGENTS §5, §14.5.
+- **Sumber:** Spec §3, §17.5
 - **Opsi di spesifikasi:** Ketua RT saja, Bendahara saja, keduanya, atau peran khusus; apakah dua persetujuan wajib juga belum diputuskan.
 - **Dampak:** konfigurasi izin, state machine, dan field audit.
-- **Catatan:** spesifikasi §3 menyatakan hak akses akhir perlu dikonfirmasi sebelum implementasi; AGENTS §5 hanya memberikan **baseline**, bukan daftar final.
+- **Catatan:** spesifikasi §3 menyatakan hak akses akhir perlu dikonfirmasi sebelum implementasi hanya memberikan **baseline**, bukan daftar final.
 - **Keputusan:** persetujuan tahap pengajuan bersifat tunggal dan dapat diberikan oleh `KETUA_RT`, `BENDAHARA`, atau `SUPER_ADMIN`; pengaju tidak dapat menyetujui/menolak pengajuannya sendiri; penolakan wajib beralasan (B23).
 - **Sumber:** konfirmasi pengguna Tahap 3.
 - **Status:** ✅ Resolved.
@@ -173,7 +173,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q6 — Detail transaksi yang dipublikasikan
 
 - **Pertanyaan:** apakah nama kategori dan nominal per transaksi ditampilkan ke publik, atau hanya ringkasan agregat?
-- **Sumber:** Spec §11, §17.6; AGENTS §8, §14.6.
+- **Sumber:** Spec §11, §17.6
 - **Opsi di spesifikasi:** ringkasan agregat saja, atau transaksi yang memang ditetapkan publik beserta detailnya.
 - **Dampak:** bentuk data allowlist endpoint publik dan desain dashboard/riwayat publik.
 - **Keputusan:** ringkasan agregat selalu tampil; transaksi hanya tampil bila ditandai publik (opt-in, bawaan privat) oleh `BENDAHARA`/`SUPER_ADMIN`. Bentuk data publik dibatasi allowlist: tanggal, jenis, kategori, nominal, keterangan umum, serta bukti bila transaksi publik dan sah (B32, B34).
@@ -183,7 +183,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q7 — Makna field jenis pungutan
 
 - **Pertanyaan:** bagaimana "nominal standar (jika berlaku)", "aturan periode/frekuensi", dan "ketentuan pembayaran atau angsuran" dipakai secara operasional? Misalnya, apakah frekuensi otomatis membuat periode, dan apakah angsuran memiliki batas jumlah atau jadwal?
-- **Sumber:** Spec §5. Tidak ada keputusan eksplisit di `AGENTS.md`.
+- **Sumber:** Spec §5. Tidak ada keputusan eksplisit di kesepakatan proyek.
 - **Dampak:** validasi form pengaturan jenis pungutan dan pembuatan periode.
 - **Implementasi Tahap 2:** frekuensi dan ketentuan pembayaran disimpan sebagai teks deskriptif; tidak menjadwalkan periode otomatis dan tidak menegakkan aturan angsuran.
 - **Status:** ⏳ Menunggu konfirmasi sebelum fitur otomatis atau validasi angsuran dibuat.
@@ -191,7 +191,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q8 — Aturan overpayment
 
 - **Pertanyaan:** apakah pembayaran boleh melebihi sisa tagihan, dan jika boleh, bagaimana perlakuannya?
-- **Sumber:** AGENTS §6 melarang kecuali aturan ditetapkan dan disetujui eksplisit; spesifikasi tidak mengaturnya.
+- **Sumber:** kesepakatan proyek melarang kecuali aturan ditetapkan dan disetujui eksplisit; spesifikasi tidak mengaturnya.
 - **Dampak:** validasi Simpan Semua dan status lunas.
 - **Implementasi Tahap 3:** larangan overpayment B18 diterapkan di server dan klien; nominal melebihi sisa ditolak dengan error per baris.
 - **Status:** ⏳ Menunggu konfirmasi bila aturan pelonggaran/persetujuan tambahan diinginkan. **Default saat ini: dilarang** (B18).
@@ -199,7 +199,7 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 ### Q9 — Provider autentikasi
 
 - **Pertanyaan:** login memakai kata sandi (credentials) atau penyedia eksternal (OAuth), atau keduanya?
-- **Sumber:** Spec §3, §12; AGENTS §3, §10. Kata sandi disebut, tetapi provider tidak ditetapkan.
+- **Sumber:** Spec §3, §12 Kata sandi disebut, tetapi provider tidak ditetapkan.
 - **Dampak:** skema user, alur Auth.js, kebijakan hash kata sandi, dan pemulihan akses Super Admin.
 - **Keputusan:** ✅ Auth.js v4 Credentials Provider dipakai untuk email/kata sandi (T2).
 - **Status:** resolved.
@@ -230,13 +230,13 @@ Stack wajib lain yang **sudah ditetapkan** dan tidak perlu diputuskan ulang: Nex
 | ID | Selisih | Penjelasan | Tindakan |
 |---|---|---|---|
 | D1 | Pengguna menyebut "Tahap 0"; spesifikasi hanya memuat Tahap 1–5. | Ini bukan konflik bisnis, melainkan selisih penamaan. Cakupan Tahap 0 telah dikonfirmasi dan diselesaikan. | Tidak ada tindakan tersisa. |
-| D2 | AGENTS §2 mencantumkan 10 item MVP; spec §2 mencantumkan 8 item. | AGENTS memisahkan manajemen unit rumah, **Simpan Semua**, serta buku kas dan audit lebih rinci. | Dicatat sebagai perincian, bukan perubahan ruang lingkup. Tidak perlu diubah. |
-| D3 | Spec §3: hak akses akhir perlu dikonfirmasi; AGENTS §5: "expected baseline permissions". | Keduanya tidak bertentangan: baseline vs hasil akhir. | Q5 telah dikonfirmasi untuk tahap pengajuan (B23); hak akses kas dan publik ditetapkan Tahap 4 (B37: `finance:view`, `finance:manage`, `finance:settle`). |
+| D2 | kesepakatan proyek mencantumkan 10 item MVP; spec §2 mencantumkan 8 item. | Kesepakatan proyek memisahkan manajemen unit rumah, **Simpan Semua**, serta buku kas dan audit lebih rinci. | Dicatat sebagai perincian, bukan perubahan ruang lingkup. Tidak perlu diubah. |
+| D3 | Spec §3: hak akses akhir perlu dikonfirmasi: "expected baseline permissions". | Keduanya tidak bertentangan: baseline vs hasil akhir. | Q5 telah dikonfirmasi untuk tahap pengajuan (B23); hak akses kas dan publik ditetapkan Tahap 4 (B37: `finance:view`, `finance:manage`, `finance:settle`). |
 | D4 | Spec §6 langkah 5: "seluruh rumah aktif"; spec §17.3 menanyakan rumah kosong/nonaktif/exempt. | Q3 telah dijawab: rumah dipilih eksplisit; pengecualian dicatat dengan alasan dan nominal nol. | Resolved untuk Tahap 2; lihat Q3. |
 | D5 | Spec §9: upah tidak dipotong (keputusan awal), tetapi biaya operasional "dapat" dipotong. | Keduanya adalah pos berbeda; tidak saling meniadakan. | Upah dicatat tetap (B12). Q4 resolved Tahap 4: biaya operasional menjadi pengeluaran terpisah (B29). |
 | D6 | Status `rejected` disebut dapat diperbaiki dan diajukan ulang, tetapi diagram status linier berakhir di `approved`/`rejected` → `settled`. | Kemampuan koreksi sudah pasti; representasi state-nya belum. | Tahap 3 memakai catatan pengajuan yang sama: `rejected` → `submitted` dengan audit `submission.resubmitted`; koreksi pembayaran melalui void + catatan baru. Tahap 4 menambahkan `approved` → `settled` idempoten dan koreksi penyelesaian tertaut. |
 
-Tidak ada konflik pada stack teknologi: spesifikasi §14 dan AGENTS §3 sejalan. AGENTS hanya menguatkan rekomendasi (misalnya TypeScript strict, Auth.js, RHF, shadcn/ui, Recharts, date-fns, Lucide, Vercel) menjadi stack kesepakatan dan menambahkan aturan integer IDR serta `Asia/Jakarta`.
+Tidak ada konflik pada stack teknologi: spesifikasi §14 dan kesepakatan proyek sejalan. Kesepakatan proyek hanya menguatkan rekomendasi (misalnya TypeScript strict, Auth.js, RHF, shadcn/ui, Recharts, date-fns, Lucide, Vercel) menjadi stack kesepakatan dan menambahkan aturan integer IDR serta `Asia/Jakarta`.
 
 ---
 
@@ -246,7 +246,7 @@ Format pengisian: **tanggal — ID — keputusan — sumber persetujuan ( penggu
 
 | Tanggal | ID | Keputusan | Disetujui oleh | Dampak |
 |---|---|---|---|---|
-| 2026-12-17 | T1 | npm dipakai sebagai package manager; lockfile dibuat pada Tahap 0. | Instruksi pengguna + `AGENTS.md` §3 | `docs/implementation-plan.md`, `package.json`, `package-lock.json` |
+| 2026-12-17 | T1 | npm dipakai sebagai package manager; lockfile dibuat pada Tahap 0. | Instruksi pengguna + kesepakatan proyek | `docs/implementation-plan.md`, `package.json`, `package-lock.json` |
 | 2026-12-17 | T5 | shadcn/ui Nova/Radix dengan CSS variables dan design token hijau. | Instruksi pengguna untuk Tahap 0 | `components.json`, `src/app/globals.css`, `src/components/ui/` |
 | 2026-12-17 | T6 | `pg` + `@vercel/functions` untuk koneksi aplikasi; `DATABASE_URL_UNPOOLED` khusus migrasi. | Instruksi pengguna + rekomendasi resmi Neon | `package.json`, `src/db/index.ts`, `drizzle.config.ts`, `.env.example` |
 | 2026-12-17 | T7 | Target Neon org `org-mute-mode-47022657`, project `dry-sun-63815332`, branch `production`, Postgres saja. | Instruksi pengguna | `.neon`, `neon.ts`, `.env.local` |

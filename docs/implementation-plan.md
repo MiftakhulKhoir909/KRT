@@ -2,16 +2,16 @@
 
 **Status:** Tahap 0–4 selesai, termasuk cakupan dashboard transparansi publik yang disetujui masuk Tahap 4, dan fitur Manajemen Data (ekspor/impor Excel) selesai pada 2026-12-20. Tahap 1–3 tetap berjalan. Tahap 5 tersisa untuk backup/pemulihan, pengujian menyeluruh, dan persiapan rilis/deployment yang belum diminta.  
 **Sumber Tahap 1–5:** `perencanaan-kasrt.md` §16  
-**Sumber aturan kerja:** `AGENTS.md` §13  
+**Acuan kerja:** kesepakatan proyek  
 **Terakhir diperbarui:** 2026-12-20
 
-Tujuan dokumen ini adalah memetakan fase kerja dan memastikan setiap fase hanya dimulai setelah dependensi dan keputusan yang dibutuhkan tersedia. Sesuai `AGENTS.md` §13, implementasi dilakukan **satu fase pada satu waktu**, bukan sekaligus.
+Tujuan dokumen ini adalah memetakan fase kerja dan memastikan setiap fase hanya dimulai setelah dependensi dan keputusan yang dibutuhkan tersedia. Sesuai kesepakatan proyek, implementasi dilakukan **satu fase pada satu waktu**, bukan sekaligus.
 
 ---
 
 ## 0. Status saat ini
 
-- [x] Membaca penuh `AGENTS.md`.
+- [x] Menyepakati ruang lingkup, stack, dan aturan kerja proyek.
 - [x] Membaca penuh `perencanaan-kasrt.md`.
 - [x] Menyusun `docs/business-rules.md`.
 - [x] Menyusun `docs/implementation-decisions.md`.
@@ -66,7 +66,7 @@ Tahap 0 hanya membuat fondasi teknis. Tidak ada fitur bisnis, skema tabel, migra
 ## 1a. Koneksi Neon — selesai
 
 - [x] Periksa struktur proyek, TypeScript, Next.js App Router, dan konfigurasi Drizzle yang sudah ada.
-- [x] Baca Neon agent skills (`neon`, `neon-postgres`) dan dokumentasi resmi terkait Drizzle serta Vercel.
+- [x] Baca dokumentasi resmi Neon (koneksi, Vercel, Drizzle).
 - [x] Instal Neon CLI global (`neon@latest`, terverifikasi 9.19.3).
 - [x] Periksa kredensial tanpa mencetak rahasia; setelah pengguna login ke akun pemilik, akses ADMIN ke project terverifikasi.
 - [x] Ganti koneksi aplikasi ke `pg` + `drizzle-orm/node-postgres` + `attachDatabasePool` (T6).
@@ -110,7 +110,7 @@ Tahap 0 hanya membuat fondasi teknis. Tidak ada fitur bisnis, skema tabel, migra
 
 **Penyelesaian akun autentikasi (2026-12-18):** satu akun Super Admin aktif untuk `khoir@admin.keuangan` berhasil dibuat/diaktifkan tanpa menyimpan password asli; password disimpan sebagai hash bcrypt cost 12. Relasi `SUPER_ADMIN` terverifikasi. Tidak ada data dummy keuangan atau household.
 
-**Ketergantungan keputusan:** Q1, Q2, dan Q3 memengaruhi detail skema. `AGENTS.md` §14 menganjurkan skema fleksibel tanpa overengineering, sehingga desain awal dapat menampung beberapa opsi tanpa memilih aturan bisnisnya.
+**Ketergantungan keputusan:** Q1, Q2, dan Q3 memengaruhi detail skema. Kesepakatan proyek menganjurkan skema fleksibel tanpa overengineering, sehingga desain awal dapat menampung beberapa opsi tanpa memilih aturan bisnisnya.
 
 **Gate Tahap 1:** skema dan migrasi siap, otorisasi server aktif, tidak ada mutasi yang bisa diakses tanpa izin.
 
@@ -296,7 +296,7 @@ Cakupan ini ditambahkan atas instruksi pengguna di luar penomoran fase 0–5, ta
 
 ## 7. Quality gate yang berlaku setiap fase
 
-Sesuai `AGENTS.md` §12, setelah setiap langkah implementasi yang bermakna:
+Sesuai kesepakatan proyek, setelah setiap langkah implementasi yang bermakna:
 
 1. Jalankan typecheck.
 2. Jalankan lint.
