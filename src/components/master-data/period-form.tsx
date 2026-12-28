@@ -15,7 +15,7 @@ export function PeriodForm({ period, types }: { period?: CollectionPeriod; types
     <form action={action} className="grid gap-4 sm:grid-cols-2">
       <label className="grid gap-2 text-sm font-medium">
         Jenis pungutan <span className="text-destructive">*</span>
-        <select name="collectionTypeId" required defaultValue={period?.collectionTypeId ?? ""} className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm">
+        <select name="collectionTypeId" required defaultValue={period?.collectionTypeId ?? ""} className="field-select">
           <option value="" disabled>Pilih jenis pungutan</option>
           {types.map((type) => <option key={type.id} value={type.id}>{type.nama}</option>)}
         </select>

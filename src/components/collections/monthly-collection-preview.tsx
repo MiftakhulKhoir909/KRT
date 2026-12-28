@@ -40,7 +40,7 @@ export function MonthlyCollectionPreview({ householdCount }: { householdCount: n
   const periods = monthCount(start, end);
   const total = periods * householdCount * Math.max(0, nominal);
   return (
-    <div className="grid grid-cols-2 gap-2.5 rounded-lg border bg-muted/30 p-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-border bg-secondary/40 p-3 lg:grid-cols-4">
       <div><p className="text-[11px] text-muted-foreground sm:text-xs">Jumlah periode</p><p className="mt-0.5 text-sm font-semibold">{periods} bulan</p></div>
       <div><p className="text-[11px] text-muted-foreground sm:text-xs">Rentang bulan</p><p className="mt-0.5 text-sm font-semibold">{start && end ? `${start} – ${end}` : "Belum dipilih"}</p></div>
       <div><p className="text-[11px] text-muted-foreground sm:text-xs">Rumah aktif</p><p className="mt-0.5 text-sm font-semibold">{householdCount} rumah</p></div>

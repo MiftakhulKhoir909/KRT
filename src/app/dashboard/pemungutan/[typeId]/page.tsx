@@ -53,14 +53,21 @@ export default async function CollectionMatrixPage({
       <Feedback success={messages.sukses} error={messages.error} />
 
       {workspace.periods.length === 0 ? (
-        <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
           Belum ada periode yang ditugaskan kepada Anda.
         </p>
       ) : (
         <section aria-labelledby="matrix-heading" className="space-y-3">
-          <h2 id="matrix-heading" className="text-base font-semibold">
-            Pembayaran rumah
-          </h2>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 id="matrix-heading" className="text-lg font-bold tracking-tight">
+                Pembayaran rumah
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Centang rumah yang sudah membayar, lalu simpan semua sekaligus.
+              </p>
+            </div>
+          </div>
           <CollectionMatrix
             typeId={workspace.type.id}
             periods={workspace.periods}
@@ -69,7 +76,7 @@ export default async function CollectionMatrixPage({
             <tr>
               <th
                 scope="row"
-                className="sticky left-0 z-10 min-w-36 bg-muted/30 px-3 py-3 text-left font-medium sm:min-w-48"
+                className="sticky left-0 z-10 min-w-36 bg-secondary/60 px-3 py-3 text-left font-medium sm:min-w-48"
               >
                 Ajukan
               </th>

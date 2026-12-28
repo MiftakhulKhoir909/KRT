@@ -18,7 +18,7 @@ export function ManualTransactionForm({ type }: { type: CashType }) {
           name="category"
           required
           defaultValue={categories[0]}
-          className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+          className="field-select"
         >
           {categories.map((category) => (
             <option key={category} value={category}>
@@ -37,7 +37,7 @@ export function ManualTransactionForm({ type }: { type: CashType }) {
           inputMode="numeric"
           required
           placeholder="Contoh: 150000"
-          className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+          className="field-select"
         />
       </label>
       <label className="grid gap-2 text-sm font-medium">
@@ -47,7 +47,7 @@ export function ManualTransactionForm({ type }: { type: CashType }) {
           type="date"
           required
           defaultValue={todayJakarta(new Date())}
-          className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+          className="field-select"
         />
       </label>
       <label className="grid gap-2 text-sm font-medium md:col-span-2">
@@ -62,7 +62,7 @@ export function ManualTransactionForm({ type }: { type: CashType }) {
               ? "Sumber pemasukan lain, misalnya donasi atau hasil kegiatan"
               : "Keperluan pengeluaran, misalnya alat kebersihan atau konsumsi rapat"
           }
-          className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+          className="field-select"
         />
       </label>
       <div className="md:col-span-2">

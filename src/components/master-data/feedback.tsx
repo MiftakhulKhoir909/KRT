@@ -140,8 +140,8 @@ export function Feedback({
       role={errorMessage ? "alert" : "status"}
       className={
         errorMessage
-          ? "rounded-xl border border-destructive/25 bg-destructive/8 px-3.5 py-3 text-sm leading-relaxed text-destructive"
-          : "rounded-xl border border-primary/20 bg-primary/8 px-3.5 py-3 text-sm leading-relaxed text-foreground"
+          ? "rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm leading-relaxed text-destructive"
+          : "rounded-xl border border-income/25 bg-income/10 px-4 py-3 text-sm leading-relaxed text-foreground"
       }
     >
       {errorMessage ?? successMessage}

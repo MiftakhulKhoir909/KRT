@@ -18,17 +18,20 @@ export default async function HomePage() {
       <PublicSiteHeader />
 
       <section className="mx-auto w-full max-w-6xl px-4 pt-8 pb-5 sm:px-6 sm:pt-12 sm:pb-8">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-          Transparansi keuangan RT
-        </h1>
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-          Ringkasan saldo dan transaksi yang dipublikasikan pengurus untuk warga.
-        </p>
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            Transparansi keuangan RT
+          </h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            Ringkasan saldo dan transaksi yang dipublikasikan pengurus untuk
+            warga.
+          </p>
+        </div>
       </section>
 
       <section
         aria-label="Transparansi keuangan RT"
-        className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 sm:px-6 sm:pb-10"
+        className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 sm:px-6 sm:pb-12"
       >
         <PublicTransparency year={year} />
       </section>

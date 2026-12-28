@@ -175,20 +175,23 @@ function SidebarContent({
   permissions,
   collapsed = false,
   large = false,
+  tone = "sidebar",
   onNavigate,
 }: {
   permissions: SidebarPermissions;
   collapsed?: boolean;
   large?: boolean;
+  tone?: "sidebar" | "light";
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const light = tone === "light";
 
   return (
     <nav
       aria-label="Navigasi pengurus"
       className={cn(
-        "flex flex-col gap-4 overflow-y-auto py-2",
+        "flex flex-col gap-5 overflow-y-auto py-3",
         collapsed ? "items-center px-2" : "px-3",
       )}
     >
@@ -196,13 +199,24 @@ function SidebarContent({
         const items = group.items.filter((item) => isAllowed(item.permission, permissions));
         if (items.length === 0) return null;
         return (
-          <div key={group.label} className="w-full space-y-0.5">
+          <div key={group.label} className="w-full space-y-1">
             {!collapsed ? (
-              <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">
+              <p
+                className={cn(
+                  "px-3 pb-1.5 text-[11px] font-semibold tracking-wide uppercase",
+                  light ? "text-muted-foreground" : "text-sidebar-foreground/55",
+                )}
+              >
                 {group.label}
               </p>
             ) : (
-              <div className="mx-auto mb-2 h-px w-6 bg-border" aria-hidden="true" />
+              <div
+                className={cn(
+                  "mx-auto mb-2 h-px w-6",
+                  light ? "bg-border" : "bg-sidebar-border",
+                )}
+                aria-hidden="true"
+              />
             )}
             {items.map(({ label, icon: Icon, href }) => {
               const active = isActivePath(pathname, href);
@@ -215,16 +229,38 @@ function SidebarContent({
                   aria-label={collapsed ? label : undefined}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center rounded-lg text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                    collapsed ? "size-10 justify-center" : "gap-3 px-3",
+                    "flex items-center rounded-xl text-sm font-medium transition-colors outline-none focus-visible:ring-2",
+                    light
+                      ? "focus-visible:ring-ring/50"
+                      : "focus-visible:ring-sidebar-ring/70",
+                    collapsed ? "size-11 justify-center" : "gap-3 px-3",
                     large ? "min-h-12" : "min-h-10",
-                    active
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    light
+                      ? active
+                        ? "bg-secondary font-semibold text-primary"
+                        : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                      : active
+                        ? "bg-sidebar-accent text-sidebar-foreground shadow-xs"
+                        : "text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                   )}
                 >
-                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  <Icon
+                    aria-hidden="true"
+                    className={cn(
+                      "size-4 shrink-0",
+                      active ? (light ? "text-primary" : "text-sidebar-primary") : undefined,
+                    )}
+                  />
                   {!collapsed ? <span className="flex-1 truncate">{label}</span> : null}
+                  {!collapsed && active ? (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        light ? "bg-primary" : "bg-sidebar-primary",
+                      )}
+                    />
+                  ) : null}
                 </Link>
               );
             })}
@@ -235,14 +271,27 @@ function SidebarContent({
   );
 }
 
-function Brand({ collapsed = false }: { collapsed?: boolean }) {
+function Brand({
+  collapsed = false,
+  inverted = false,
+}: {
+  collapsed?: boolean;
+  inverted?: boolean;
+}) {
   return (
     <div className={cn("flex items-center gap-2.5", collapsed ? "justify-center" : "px-1")}>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+      <span
+        className={cn(
+          "flex size-9 shrink-0 items-center justify-center rounded-xl",
+          inverted
+            ? "bg-primary text-primary-foreground"
+            : "bg-sidebar-primary text-sidebar-primary-foreground",
+        )}
+      >
         <Wallet aria-hidden="true" className="size-4" />
       </span>
       {!collapsed ? (
-        <span className="truncate text-base font-semibold tracking-tight">{APP_NAME}</span>
+        <span className="truncate text-base font-bold tracking-tight">{APP_NAME}</span>
       ) : null}
     </div>
   );
@@ -270,11 +319,11 @@ export function AppSidebar({
     <>
       <aside
         className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar transition-[width] duration-200 lg:flex",
-          collapsed ? "w-16" : "w-60",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 lg:flex",
+          collapsed ? "w-[68px]" : "w-64",
         )}
       >
-        <div className="flex min-h-16 items-center justify-between gap-2 border-b px-3">
+        <div className="flex min-h-16 items-center justify-between gap-2 border-b border-sidebar-border px-3">
           <Brand collapsed={collapsed} />
           <Button
             type="button"
@@ -283,6 +332,7 @@ export function AppSidebar({
             onClick={() => setCollapsed((value) => !value)}
             aria-label={collapsed ? "Lebarkan menu" : "Ciutkan menu"}
             title={collapsed ? "Lebarkan menu" : "Ciutkan menu"}
+            className="text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground"
           >
             {collapsed ? (
               <PanelLeftOpen aria-hidden="true" />
@@ -294,13 +344,18 @@ export function AppSidebar({
         <div className="min-h-0 flex-1 overflow-y-auto">
           <SidebarContent permissions={permissions} collapsed={collapsed} />
         </div>
+        {!collapsed ? (
+          <div className="border-t border-sidebar-border px-4 py-3 text-xs text-sidebar-foreground/55">
+            Kas warga, tercatat rapi.
+          </div>
+        ) : null}
       </aside>
 
       <nav
         aria-label="Navigasi utama"
-        className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur lg:hidden"
+        className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 shadow-[0_-10px_30px_-24px_rgba(0,0,0,0.45)] backdrop-blur lg:hidden"
       >
-        <div className="mx-auto flex h-16 max-w-lg items-stretch">
+        <div className="mx-auto flex h-16 max-w-lg items-stretch px-1">
           {mobileItems.map(({ label, icon: Icon, href }) => {
             const active = isActivePath(pathname, href);
             return (
@@ -309,11 +364,18 @@ export function AppSidebar({
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium transition-colors",
+                  "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-medium transition-colors",
                   active ? "text-primary" : "text-muted-foreground",
                 )}
               >
-                <Icon aria-hidden="true" className="size-5 shrink-0" />
+                <span
+                  className={cn(
+                    "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
+                    active ? "bg-primary/10" : undefined,
+                  )}
+                >
+                  <Icon aria-hidden="true" className="size-5 shrink-0" />
+                </span>
                 <span className="max-w-full truncate">{label}</span>
               </Link>
             );
@@ -323,18 +385,28 @@ export function AppSidebar({
             <SheetTrigger asChild>
               <button
                 type="button"
-                className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium text-muted-foreground transition-colors"
+                className={cn(
+                  "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-medium transition-colors",
+                  menuOpen ? "text-primary" : "text-muted-foreground",
+                )}
                 aria-label="Buka menu lainnya"
               >
-                <Menu aria-hidden="true" className="size-5 shrink-0" />
+                <span
+                  className={cn(
+                    "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
+                    menuOpen ? "bg-primary/10" : undefined,
+                  )}
+                >
+                  <Menu aria-hidden="true" className="size-5 shrink-0" />
+                </span>
                 <span>Menu</span>
               </button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[86vw] max-w-sm gap-0 p-0">
-              <SheetHeader className="border-b p-4 text-left">
+              <SheetHeader className="border-b bg-secondary/50 p-4 text-left">
                 <SheetTitle className="sr-only">Menu navigasi</SheetTitle>
                 <div className="flex items-center justify-between gap-2 pr-10">
-                  <Brand />
+                  <Brand inverted />
                 </div>
                 <div className="pt-3">
                   <UserInfo nama={user.nama} email={user.email} roles={user.roles} />
@@ -344,6 +416,7 @@ export function AppSidebar({
                 <SidebarContent
                   permissions={permissions}
                   large
+                  tone="light"
                   onNavigate={() => setMenuOpen(false)}
                 />
               </div>

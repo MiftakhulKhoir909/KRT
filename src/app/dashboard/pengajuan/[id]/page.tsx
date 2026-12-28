@@ -28,10 +28,10 @@ const PAYMENT_STATUS_STYLE: Record<PaymentDisplayStatus, string> = {
 
 const SUBMISSION_STATUS_STYLE: Record<string, string> = {
   draft: "border-muted-foreground/30 bg-muted text-muted-foreground",
-  submitted: "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  submitted: "border-gold/50 bg-gold/20 text-gold-foreground dark:text-gold",
   approved: "border-primary/30 bg-primary/10 text-primary",
   rejected: "border-destructive/30 bg-destructive/10 text-destructive",
-  settled: "border-sky-500/30 bg-sky-500/10 text-sky-800 dark:text-sky-300",
+  settled: "border-primary/25 bg-primary/10 text-primary",
 };
 
 export const instant = false;
@@ -173,7 +173,7 @@ export default async function SubmissionDetailPage({
       )}
 
       {submission.status === "submitted" && isOwnSubmission && (
-        <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-3 text-sm text-amber-900 dark:text-amber-200">
+        <p className="rounded-lg border rounded-2xl border border-gold/50 bg-gold/20 px-4 py-3 text-sm text-gold-foreground dark:text-gold">
           Anda mengajukan laporan ini, jadi pengajuan tidak dapat Anda periksa sendiri.
         </p>
       )}
@@ -219,7 +219,7 @@ export default async function SubmissionDetailPage({
                       name="tanggalTransaksi"
                       required
                       defaultValue={todayJakarta(new Date())}
-                      className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                      className="field-select"
                     />
                   </label>
                   <label className="grid gap-2 text-sm font-medium">
@@ -229,7 +229,7 @@ export default async function SubmissionDetailPage({
                       name="keterangan"
                       maxLength={500}
                       placeholder={`Pungutan ${submission.periodNama}`}
-                      className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                      className="field-select"
                     />
                   </label>
                   <label className="flex min-h-11 items-start gap-2 py-2 text-sm">

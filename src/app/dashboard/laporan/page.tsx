@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { todayJakarta } from "@/features/finance/logic";
 import { getFinanceReport } from "@/features/finance/queries";
 import { formatRupiah } from "@/lib/format";
@@ -73,20 +74,15 @@ export default async function ReportPage({
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <header className="flex flex-col sm:flex-row gap-4 sm:items-start">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Laporan Keuangan</h1>
-          <p className="text-muted-foreground sm:mt-0">
-            Ringkasan pemasukan, pengeluaran, dan saldo berdasarkan transaksi sah.
-            Setiap tindakan penting tercatat di jejak audit internal.
-          </p>
-        </div>
-        <div className="mt-2 sm:mt-0 sm:ml-auto">
+      <PageHeader
+        title="Laporan Keuangan"
+        description="Ringkasan pemasukan, pengeluaran, dan saldo berdasarkan transaksi sah. Setiap tindakan penting tercatat di jejak audit internal."
+        actions={
           <Button asChild variant="outline">
             <Link href="/dashboard/buku-kas">Buka buku kas</Link>
           </Button>
-        </div>
-      </header>
+        }
+      />
 
       <Feedback success={first(params.sukses)} error={first(params.error)} />
 
@@ -104,7 +100,7 @@ export default async function ReportPage({
               <select
                 name="tahun"
                 defaultValue={String(year)}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               >
                 {years.map((item) => (
                   <option key={item} value={item}>
@@ -118,7 +114,7 @@ export default async function ReportPage({
               <select
                 name="bulan"
                 defaultValue={month === null ? "" : String(month)}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               >
                 <option value="">Tahunan (semua bulan)</option>
                 {MONTH_NAMES.map((name, index) => (

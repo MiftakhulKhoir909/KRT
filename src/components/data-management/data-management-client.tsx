@@ -170,7 +170,7 @@ function ExportCard({
             <select
               value={tahun}
               onChange={(event) => setTahun(event.target.value)}
-              className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+              className="field-select"
             >
               <option value="">Semua periode</option>
               {years.map((year) => (
@@ -223,7 +223,7 @@ function ExportCard({
               <select
                 value={tahun}
                 onChange={(event) => setTahun(event.target.value)}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               >
                 {years.map((year) => (
                   <option key={year} value={year}>
@@ -237,7 +237,7 @@ function ExportCard({
               <select
                 value={bulan}
                 onChange={(event) => setBulan(event.target.value)}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               >
                 <option value="">Tahunan (semua bulan)</option>
                 {MONTH_NAMES.map((name, index) => (
@@ -292,7 +292,7 @@ function ExportSection({
         </p>
       </div>
       {definitions.length === 0 ? (
-        <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
           Anda tidak memiliki izin untuk mengekspor data.
         </p>
       ) : (
@@ -448,7 +448,7 @@ function ImportCard({ definition }: { definition: ImportCardDefinition }) {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <details className="rounded-lg border bg-muted/30 px-3 py-2 text-sm">
+        <details className="rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm">
           <summary className="cursor-pointer font-medium">
             Kolom template dan ketentuan
           </summary>
@@ -458,7 +458,7 @@ function ImportCard({ definition }: { definition: ImportCardDefinition }) {
               dimulai pada baris ke-2. Sheet Contoh hanya ilustrasi dan tidak
               ikut diimpor.
             </p>
-            <ul className="divide-y rounded-lg border bg-background">
+            <ul className="divide-y divide-border/70 rounded-2xl border border-border bg-card">
               {definition.instructions.map((instruction) => (
                 <li key={instruction.kolom} className="grid gap-2 px-3 py-3 text-xs md:grid-cols-[minmax(8rem,1fr)_auto_minmax(12rem,2fr)_minmax(8rem,1.5fr)]">
                   <div>
@@ -587,7 +587,7 @@ function ImportCard({ definition }: { definition: ImportCardDefinition }) {
             </dl>
 
             {preview.summary.duplicateRows > 0 && (
-              <p className="flex items-start gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+              <p className="flex items-start gap-2 rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-muted-foreground">
                 <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                 Baris duplikat (baik di dalam berkas maupun yang sudah ada di
                 database) tidak akan disimpan dan tidak mengubah data lama.
@@ -631,7 +631,7 @@ function ImportCard({ definition }: { definition: ImportCardDefinition }) {
             ) : preview.summary.invalidRows > 0 ? (
               <div
                 role="alert"
-                className="space-y-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm"
+                className="space-y-3 rounded-2xl border border-gold/50 bg-gold/15 p-4 text-sm"
               >
                 <p className="flex items-start gap-2">
                   <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
@@ -745,7 +745,7 @@ function ImportCard({ definition }: { definition: ImportCardDefinition }) {
                 </dd>
               </div>
             </dl>
-            <div className="overflow-hidden rounded-lg border bg-background">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card">
               <div className="hidden grid-cols-[4rem_9rem_minmax(0,1fr)_minmax(0,2fr)] gap-3 bg-muted/50 px-3 py-2 text-xs font-medium text-muted-foreground md:grid">
                 <span>Baris</span><span>Hasil</span><span>Data</span><span>Keterangan</span>
               </div>
@@ -795,7 +795,7 @@ function ImportSection({
         </p>
       </div>
       {definitions.length === 0 ? (
-        <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
           Anda tidak memiliki izin untuk mengimpor data. Hubungi Super Admin,
           Ketua RT, atau Bendahara sesuai wewenang.
         </p>
@@ -828,7 +828,7 @@ function TemplateSection({
         </p>
       </div>
       {definitions.length === 0 ? (
-        <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
           Template impor hanya tersedia untuk peran yang berwenang mengimpor
           data.
         </p>
@@ -876,7 +876,7 @@ export function DataManagementClient({
 }) {
   return (
     <div className="space-y-10">
-      <div className="flex items-start gap-3 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
+      <div className="flex items-start gap-3 rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm">
         <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
         <p className="text-muted-foreground">
           Tidak ada data yang disimpan sebelum Anda mengonfirmasi pratinjau

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react";
 
 import { CashChart } from "@/components/finance/cash-chart";
 import { TransactionTable } from "@/components/finance/transaction-table";
@@ -11,6 +12,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
+import { StatCard } from "@/components/ui/stat-card";
 import {
   CASH_CATEGORIES,
   CASH_TYPE_LABELS,
@@ -81,50 +84,60 @@ export default async function CashBookPage({
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <header className="flex flex-col sm:flex-row gap-4 sm:items-start">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Buku Kas</h1>
-          <p className="text-muted-foreground sm:mt-0">
-            Saldo selalu dihitung dari pemasukan sah dikurangi pengeluaran sah.
-            Catatan yang dibatalkan tetap tersimpan sebagai riwayat.
-          </p>
-        </div>
-        <div className="mt-2 flex flex-wrap gap-2 sm:mt-0 sm:ml-auto">
-          <Button asChild variant="outline">
-            <Link href="/dashboard/buku-kas/pemasukan">Pemasukan</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/dashboard/buku-kas/pengeluaran">Pengeluaran</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/dashboard/laporan">Laporan</Link>
-          </Button>
-        </div>
-      </header>
+      <PageHeader
+        title="Buku Kas"
+        description="Saldo selalu dihitung dari pemasukan sah dikurangi pengeluaran sah. Catatan yang dibatalkan tetap tersimpan sebagai riwayat."
+        actions={
+          <>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/dashboard/buku-kas/pemasukan">Pemasukan</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/dashboard/buku-kas/pengeluaran">Pengeluaran</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/dashboard/laporan">Laporan</Link>
+            </Button>
+          </>
+        }
+      />
 
       <Feedback success={first(params.sukses)} error={first(params.error)} />
 
       <section aria-label="Ringkasan kas" className="space-y-4">
-        <div className="rounded-xl bg-muted/50 p-4 sm:p-6">
-          <p className="text-sm text-muted-foreground">Saldo kas</p>
-          <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-primary sm:text-4xl">
-            {formatRupiah(balance.balance)}
-          </p>
+        <div className="hero-card rounded-3xl p-5 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-primary-foreground/75 uppercase">
+                <Wallet aria-hidden="true" className="size-4" />
+                Saldo kas
+              </p>
+              <p className="mt-2 text-3xl font-bold tabular-nums tracking-tight break-words sm:text-5xl">
+                {formatRupiah(balance.balance)}
+              </p>
+            </div>
+            <span
+              aria-hidden="true"
+              className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-gold sm:flex"
+            >
+              <Wallet className="size-5" />
+            </span>
+          </div>
         </div>
-        <dl className="grid grid-cols-2 gap-4 px-1">
-          <div>
-            <dt className="text-sm text-muted-foreground">Total pemasukan sah</dt>
-            <dd className="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
-              {formatRupiah(balance.totalIncome)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted-foreground">Total pengeluaran sah</dt>
-            <dd className="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
-              {formatRupiah(balance.totalExpense)}
-            </dd>
-          </div>
-        </dl>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          <StatCard
+            label="Total pemasukan sah"
+            value={formatRupiah(balance.totalIncome)}
+            icon={ArrowDownLeft}
+            tone="income"
+          />
+          <StatCard
+            label="Total pengeluaran sah"
+            value={formatRupiah(balance.totalExpense)}
+            icon={ArrowUpRight}
+            tone="expense"
+          />
+        </div>
       </section>
 
       <Card>
@@ -160,7 +173,7 @@ export default async function CashBookPage({
               <select
                 name="type"
                 defaultValue={type}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               >
                 <option value="">Semua jenis</option>
                 {typeOptions.map((item) => (
@@ -175,7 +188,7 @@ export default async function CashBookPage({
               <select
                 name="category"
                 defaultValue={category}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               >
                 <option value="">Semua kategori</option>
                 {categoryOptions.map((item) => (
@@ -190,7 +203,7 @@ export default async function CashBookPage({
               <select
                 name="status"
                 defaultValue={status}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               >
                 <option value="valid">Sah</option>
                 <option value="voided">Dibatalkan</option>
@@ -203,7 +216,7 @@ export default async function CashBookPage({
                 type="date"
                 name="from"
                 defaultValue={from}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               />
             </label>
             <label className="grid gap-2 text-sm font-medium">
@@ -212,7 +225,7 @@ export default async function CashBookPage({
                 type="date"
                 name="to"
                 defaultValue={to}
-                className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                className="field-select"
               />
             </label>
             <div className="flex items-end gap-2">

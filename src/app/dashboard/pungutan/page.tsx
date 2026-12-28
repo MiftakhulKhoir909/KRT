@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { listMonthlyCollectionCards } from "@/features/collections/monthly-queries";
 import { formatRupiah } from "@/lib/format";
 import { indonesianMonthName } from "@/features/collections/monthly";
@@ -16,31 +17,32 @@ export default async function CollectionsHomePage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <header className="flex flex-col sm:flex-row gap-4 sm:items-end">
-        <div>
-          <h1 className="text-xl font-medium tracking-tight">Pengelolaan iuran</h1>
-        </div>
-        <Button asChild className="sm:ml-auto">
-          <Link href="/dashboard/pungutan/baru">Tambah iuran</Link>
-        </Button>
-      </header>
+      <PageHeader
+        title="Pengelolaan iuran"
+        description="Atur jenis iuran bulanan, periode, dan kewajiban rumah."
+        actions={
+          <Button asChild>
+            <Link href="/dashboard/pungutan/baru">Tambah iuran</Link>
+          </Button>
+        }
+      />
 
       {collections.length === 0 ? (
         <Card>
-          <CardContent className="p-6 text-center">
-            <p className="font-medium">Belum ada iuran bulanan.</p>
+          <CardContent className="p-8 text-center">
+            <p className="font-semibold">Belum ada iuran bulanan.</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Buat iuran untuk menyiapkan periode dan kewajiban rumah.
             </p>
           </CardContent>
         </Card>
       ) : (
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y divide-border/70 rounded-2xl border border-border bg-card">
           {collections.map((collection) => (
             <li key={collection.id}>
               <Link
                 href={`/dashboard/pungutan/${collection.id}`}
-                className="block px-3 py-2.5 transition-colors hover:bg-muted/30 sm:px-4 sm:py-3"
+                className="block px-4 py-3.5 transition-colors hover:bg-secondary/40"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">

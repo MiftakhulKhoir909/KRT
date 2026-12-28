@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Feedback } from "@/components/master-data/feedback";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { submissionStatusLabel } from "@/features/submissions/labels";
 import { listSubmissions } from "@/features/submissions/queries";
 import { formatTanggalWaktu } from "@/lib/format";
@@ -29,11 +30,11 @@ const statusOptions: CollectionSubmissionStatus[] = [
 ];
 
 const statusBadge: Record<CollectionSubmissionStatus, string> = {
-  draft: "border-muted-foreground/30 bg-muted text-muted-foreground",
-  submitted: "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
-  approved: "border-primary/30 bg-primary/10 text-primary",
-  rejected: "border-destructive/30 bg-destructive/10 text-destructive",
-  settled: "border-sky-500/30 bg-sky-500/10 text-sky-800 dark:text-sky-300",
+  draft: "border-border bg-muted text-muted-foreground",
+  submitted: "border-gold/50 bg-gold/20 text-gold-foreground dark:text-gold",
+  approved: "border-income/25 bg-income/10 text-income",
+  rejected: "border-destructive/25 bg-destructive/10 text-destructive",
+  settled: "border-primary/25 bg-primary/10 text-primary",
 };
 
 export const instant = false;
@@ -63,9 +64,10 @@ export default async function SubmissionsPage({
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <header className="pt-4">
-        <h1 className="text-xl font-medium tracking-tight">Pengajuan</h1>
-      </header>
+      <PageHeader
+        title="Pengajuan"
+        description="Periksa hasil pemungutan, setujui atau tolak dengan alasan, lalu selesaikan ke buku kas."
+      />
       <Feedback success={first(params.sukses)} error={first(params.error)} />
 
       <Card>
@@ -75,7 +77,7 @@ export default async function SubmissionsPage({
               name="status"
               aria-label="Filter status pengajuan"
               defaultValue={status}
-              className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+              className="field-select"
             >
               <option value="">Semua status</option>
               {statusOptions.map((option) => (
@@ -90,11 +92,11 @@ export default async function SubmissionsPage({
           </form>
 
           {data.rows.length === 0 ? (
-            <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
               Belum ada pengajuan yang sesuai.
             </p>
           ) : (
-            <div className="divide-y rounded-xl border">
+            <div className="divide-y divide-border/70 rounded-2xl border border-border bg-card">
               {data.rows.map((row) => {
                 const badgeClass =
                   statusBadge[row.status as CollectionSubmissionStatus] ??
@@ -103,7 +105,7 @@ export default async function SubmissionsPage({
                   <Link
                     key={row.id}
                     href={`/dashboard/pengajuan/${row.id}`}
-                    className="flex items-center gap-3 px-3 py-3 transition-colors hover:bg-muted/40"
+                    className="flex min-h-16 items-center gap-3 px-3.5 py-3 transition-colors hover:bg-secondary/40"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">{row.periodNama}</p>
@@ -114,7 +116,7 @@ export default async function SubmissionsPage({
                           : "Belum diajukan"}
                       </p>
                     </div>
-                    <span className={`shrink-0 rounded-sm border px-2 py-1 text-xs ${badgeClass}`}>
+                    <span className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium ${badgeClass}`}>
                       {submissionStatusLabel(row.status)}
                     </span>
                   </Link>

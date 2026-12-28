@@ -82,7 +82,7 @@ export function LoginForm({
       {pesan ? (
         <p
           role="alert"
-          className="rounded-xl border border-destructive/25 bg-destructive/8 px-3.5 py-3 text-sm leading-relaxed text-destructive"
+          className="rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm leading-relaxed text-destructive"
         >
           {pesan}
         </p>
@@ -91,7 +91,7 @@ export function LoginForm({
       {error ? (
         <p
           role="alert"
-          className="rounded-xl border border-destructive/25 bg-destructive/8 px-3.5 py-3 text-sm leading-relaxed text-destructive"
+          className="rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm leading-relaxed text-destructive"
         >
           {error}
         </p>
@@ -136,7 +136,7 @@ export function LoginForm({
         ) : null}
       </div>
 
-      <Button type="submit" className="w-full" disabled={isSubmitting}>
+      <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
         {isSubmitting ? "Memeriksa..." : "Masuk"}
       </Button>
     </form>

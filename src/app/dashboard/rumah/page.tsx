@@ -6,6 +6,7 @@ import { HouseholdForm } from "@/components/master-data/household-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/ui/page-header";
 import { authOptions } from "@/features/auth/options";
 import { hasPermission } from "@/features/auth/roles";
 import { listHouseholds } from "@/features/households/queries";
@@ -38,9 +39,10 @@ export default async function HouseholdsPage({ searchParams }: { searchParams: P
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <header className="pt-4">
-        <h1 className="text-xl font-medium tracking-tight">Data rumah</h1>
-      </header>
+      <PageHeader
+        title="Data rumah"
+        description="Kelola nomor rumah dan nama kepala keluarga tanpa mengumpulkan data pribadi yang tidak diperlukan."
+      />
       <Feedback success={first(params.sukses)} error={first(params.error)} />
 
       {canManage && (
@@ -58,24 +60,30 @@ export default async function HouseholdsPage({ searchParams }: { searchParams: P
         <CardContent className="space-y-4">
           <form method="get" className="grid gap-3 sm:grid-cols-[1fr_140px_auto]">
             <Input name="q" aria-label="Cari rumah" placeholder="Cari nomor atau nama rumah" defaultValue={q} />
-            <select name="status" aria-label="Filter status rumah" defaultValue={status} className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm">
+            <select name="status" aria-label="Filter status rumah" defaultValue={status} className="field-select">
               <option value="all">Semua status</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option>
             </select>
             <Button type="submit" variant="secondary">Terapkan</Button>
           </form>
           {data.rows.length === 0 ? (
-            <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">{data.total === 0 ? "Belum ada data rumah yang sesuai." : "Tidak ada rumah pada halaman ini."}</p>
+            <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">{data.total === 0 ? "Belum ada data rumah yang sesuai." : "Tidak ada rumah pada halaman ini."}</p>
           ) : (
-            <div className="divide-y rounded-xl border">
+            <div className="divide-y divide-border/70 rounded-2xl border border-border bg-card">
               {data.rows.map((household) => (
-                <div key={household.id} className="flex items-center gap-3 px-3 py-3">
+                <div key={household.id} className="flex min-h-16 items-center gap-3 px-3.5 py-3">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">Rumah {household.kode}</p>
                     <p className="truncate text-sm text-muted-foreground">
                       {household.namaKepalaKeluarga || "Nama kepala keluarga belum diisi"}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-sm border px-2 py-0.5 text-xs">
+                  <span
+                    className={
+                      household.isActive
+                        ? "shrink-0 rounded-full border border-income/25 bg-income/10 px-2.5 py-0.5 text-xs font-medium text-income"
+                        : "shrink-0 rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
+                    }
+                  >
                     {household.isActive ? "Aktif" : "Nonaktif"}
                   </span>
                   <Button asChild variant="outline" size="sm" className="shrink-0">

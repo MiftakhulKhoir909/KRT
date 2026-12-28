@@ -96,26 +96,26 @@ export function CollectionMatrix({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Nomor rumah atau nama kepala keluarga"
-          className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+          className="h-11 w-full rounded-xl border border-input bg-card px-3 text-base shadow-xs outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 sm:h-10 sm:text-sm"
         />
       </label>
 
       {message && (
-        <p role="status" className="rounded-lg border px-3 py-2 text-sm">
+        <p role="status" className="rounded-xl border border-border bg-card px-4 py-3 text-sm">
           {message}
         </p>
       )}
 
-      <div className="overflow-x-auto overscroll-x-contain rounded-lg border">
+      <div className="overflow-x-auto overscroll-x-contain rounded-2xl border border-border bg-card">
         <table className="w-full min-w-max text-left text-sm">
           <caption className="sr-only">
             Matriks pembayaran rumah berdasarkan periode
           </caption>
-          <thead className="bg-muted/70">
+          <thead className="bg-secondary/60 text-muted-foreground">
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 z-20 min-w-36 bg-muted px-3 py-3 font-medium sm:min-w-48"
+                className="sticky left-0 z-20 min-w-36 bg-secondary px-3 py-3 font-medium sm:min-w-48"
               >
                 Rumah
               </th>
@@ -140,12 +140,12 @@ export function CollectionMatrix({
               })}
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-border/70">
             {filtered.length === 0 ? (
               <tr>
                 <td
                   colSpan={periods.length + 1}
-                  className="px-4 py-8 text-center text-sm text-muted-foreground"
+                  className="px-4 py-10 text-center text-sm text-muted-foreground"
                 >
                   {matrix.length === 0
                     ? "Belum ada rumah aktif pada periode ini."
@@ -154,10 +154,10 @@ export function CollectionMatrix({
               </tr>
             ) : (
               filtered.map(({ household, cells }) => (
-                <tr key={household.id} className="hover:bg-muted/20">
+                <tr key={household.id} className="hover:bg-secondary/30">
                   <th
                     scope="row"
-                    className="sticky left-0 z-10 min-w-36 bg-background px-3 py-3 text-left font-medium sm:min-w-48"
+                    className="sticky left-0 z-10 min-w-36 bg-card px-3 py-3 text-left font-medium sm:min-w-48"
                   >
                     <span className="block">{household.kode}</span>
                     {household.nama && (
@@ -173,7 +173,7 @@ export function CollectionMatrix({
                       (cell.obligationId !== null && selected.has(cell.obligationId));
                     return (
                       <td key={cell.periodId} className="min-w-24 px-2 py-2 text-center">
-                        <label className="mx-auto flex min-h-11 min-w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-md px-2 py-1 has-[:disabled]:cursor-not-allowed">
+                        <label className="mx-auto flex min-h-11 min-w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 transition-colors hover:bg-secondary/60 has-[:disabled]:cursor-not-allowed has-[:disabled]:hover:bg-transparent">
                           <input
                             type="checkbox"
                             checked={checked}
@@ -193,14 +193,14 @@ export function CollectionMatrix({
               ))
             )}
           </tbody>
-          {children ? <tfoot className="border-t bg-muted/30">{children}</tfoot> : null}
+          {children ? <tfoot className="border-t border-border bg-secondary/40">{children}</tfoot> : null}
         </table>
       </div>
 
       {selected.size > 0 && (
         <div className="floating-action-bar" aria-live="polite">
-          <div className="flex items-center gap-2 rounded-xl border bg-background p-2 shadow-lg">
-            <span className="px-1 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2 rounded-2xl border border-primary/25 bg-card p-2 shadow-lg shadow-primary/10">
+            <span className="px-2 text-xs font-medium text-muted-foreground">
               {selected.size} belum disimpan
             </span>
             <Button

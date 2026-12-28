@@ -80,7 +80,7 @@ export default async function UsersPage({
               name="status"
               aria-label="Filter status pengguna"
               defaultValue={status}
-              className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+              className="field-select"
             >
               <option value="all">Semua status</option>
               <option value="active">Aktif</option>
@@ -92,7 +92,7 @@ export default async function UsersPage({
           </form>
 
           {data.rows.length === 0 ? (
-            <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
               Tidak ada pengguna yang sesuai.
             </p>
           ) : (

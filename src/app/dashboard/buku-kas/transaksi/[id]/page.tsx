@@ -106,7 +106,7 @@ export default async function TransactionDetailPage({
           <span
             className={`inline-flex rounded-full border px-2 py-0.5 text-xs ${
               transaction.isPublic && active
-                ? "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300"
+                ? "border-gold/50 bg-gold/20 text-gold-foreground dark:text-gold"
                 : "border-muted-foreground/30 bg-muted text-muted-foreground"
             }`}
           >
@@ -270,7 +270,7 @@ export default async function TransactionDetailPage({
         </CardHeader>
         <CardContent className="space-y-5">
           {attachments.length === 0 ? (
-            <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
               Belum ada bukti yang diunggah untuk transaksi ini.
             </p>
           ) : (
@@ -317,7 +317,7 @@ export default async function TransactionDetailPage({
                 </p>
               </div>
               {transaction.isPublic && (
-                <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
+                <p className="rounded-lg border rounded-xl border border-gold/50 bg-gold/20 px-3 py-2 text-xs text-gold-foreground dark:text-gold">
                   Transaksi ini sudah publik. Bukti yang diunggah akan dapat dilihat
                   publik melalui tautan bukti.
                 </p>
@@ -384,7 +384,7 @@ export default async function TransactionDetailPage({
                     tampil di halaman transparansi publik.
                   </p>
                   {attachments.length > 0 && (
-                    <label className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
+                    <label className="flex items-start gap-2 rounded-lg border rounded-xl border border-gold/50 bg-gold/20 px-3 py-2 text-xs text-gold-foreground dark:text-gold">
                       <input
                         type="checkbox"
                         name="konfirmasiBukti"
@@ -428,7 +428,7 @@ export default async function TransactionDetailPage({
                   name="tanggalTransaksi"
                   required
                   defaultValue={transaction.transactionDate}
-                  className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                  className="field-select"
                 />
               </label>
               <label className="grid gap-2 text-sm font-medium md:col-span-2">
@@ -439,7 +439,7 @@ export default async function TransactionDetailPage({
                   required
                   maxLength={500}
                   defaultValue={transaction.description}
-                  className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                  className="field-select"
                 />
               </label>
               <label className="grid gap-2 text-sm font-medium md:col-span-2">
@@ -480,7 +480,7 @@ export default async function TransactionDetailPage({
                   name="category"
                   required
                   defaultValue={currentManualCategory}
-                  className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                  className="field-select"
                 >
                   {manualCategories.map((category) => (
                     <option key={category} value={category}>
@@ -499,7 +499,7 @@ export default async function TransactionDetailPage({
                   inputMode="numeric"
                   required
                   defaultValue={transaction.amount}
-                  className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                  className="field-select"
                 />
               </label>
               <label className="grid gap-2 text-sm font-medium">
@@ -509,7 +509,7 @@ export default async function TransactionDetailPage({
                   name="transactionDate"
                   required
                   defaultValue={transaction.transactionDate}
-                  className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                  className="field-select"
                 />
               </label>
               <label className="grid gap-2 text-sm font-medium">
@@ -520,7 +520,7 @@ export default async function TransactionDetailPage({
                   required
                   maxLength={500}
                   defaultValue={transaction.description}
-                  className="h-11 rounded-lg border border-input bg-background px-3 text-base sm:h-9 sm:text-sm"
+                  className="field-select"
                 />
               </label>
               <label className="grid gap-2 text-sm font-medium">
